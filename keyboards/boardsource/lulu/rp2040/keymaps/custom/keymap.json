@@ -45,6 +45,13 @@
                 "multisplash": true,
                 "solid_splash": true,
                 "solid_multisplash": true
+            },
+            "default":{
+                "animation" : "solid_reactive_multinexus",
+                "on" : true,
+                "hue": 128,
+                "sat": 255,
+                "speed": 10
             }
         },
         "split": {
