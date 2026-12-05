@@ -45,7 +45,16 @@
                 "multisplash": true,
                 "solid_splash": true,
                 "solid_multisplash": true
+            },
+            "default":{
+                "animation" : "multisplash",
+                "on" : true,
+                "hue": 164,
+                "sat": 232,
+                "val":  255,
+                "speed": 20
             }
+
         },
         "split": {
             "transport": {
