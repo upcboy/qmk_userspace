@@ -1,6 +1,7 @@
 {
     "userspace_version": "1.1",
     "build_targets": [
-        ["boardsource/lulu/rp2040", "custom"]
+        ["boardsource/lulu/rp2040", "custom"],
+        ["gmmk/gmmk2/p65/ansi", "custom"]
     ]
 }
