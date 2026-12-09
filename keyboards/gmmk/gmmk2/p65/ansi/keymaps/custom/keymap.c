@@ -44,3 +44,35 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   _______,  _______,  _______,                                QK_BOOT,                                _______,  _______,  RM_PREV,   RM_VALD,  RM_NEXT
   )
 };
+
+bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
+    bool caps_flash_on = false;
+    static uint16_t caps_flasher = 0;
+    if (host_keyboard_led_state().caps_lock) {
+        caps_flash_on = true;
+        if (timer_elapsed(caps_flasher) > 250) {
+            if (timer_elapsed(caps_flasher) > 500){
+                caps_flasher = timer_read();
+            }
+            caps_flash_on = !caps_flash_on;
+        }
+        if (caps_flash_on) {
+            RGB_MATRIX_INDICATOR_SET_COLOR(30, 255, 0, 0); //caps lock Key Red
+            int a=67;
+            while(a <88){
+                //loop for Side Bar LED Red
+                RGB_MATRIX_INDICATOR_SET_COLOR(a, 255, 0, 0);
+                a++;
+            }
+        } else {
+            RGB_MATRIX_INDICATOR_SET_COLOR(30, 0, 0, 0);//caps lock Key off
+            int a=67;
+            while(a <88){
+                //loop for Side Bar LED off
+                RGB_MATRIX_INDICATOR_SET_COLOR(a, 0, 0, 0);
+                a++;
+            }
+        }
+    } 
+    return true;
+}
