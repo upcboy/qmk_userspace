@@ -56,23 +56,11 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
             }
             caps_flash_on = !caps_flash_on;
         }
-        if (caps_flash_on) {
-            RGB_MATRIX_INDICATOR_SET_COLOR(30, 255, 0, 0); //caps lock Key Red
-            int a=67;
-            while(a <88){
-                //loop for Side Bar LED Red
-                RGB_MATRIX_INDICATOR_SET_COLOR(a, 255, 0, 0);
-                a++;
-            }
-        } else {
-            RGB_MATRIX_INDICATOR_SET_COLOR(30, 0, 0, 0);//caps lock Key off
-            int a=67;
-            while(a <88){
-                //loop for Side Bar LED off
-                RGB_MATRIX_INDICATOR_SET_COLOR(a, 0, 0, 0);
-                a++;
-            }
+        uint8_t red = caps_flash_on ? 255 : 0; //swap between Red and Off
+        for (uint16_t a = 30; a < 88; a++) {
+            RGB_MATRIX_INDICATOR_SET_COLOR(a, red, 0, 0);
+            if (a == 30) a = 66; // Jump from Capslock to Side LEDs
         }
-    } 
+    }
     return true;
 }
