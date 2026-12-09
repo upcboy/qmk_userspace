@@ -57,7 +57,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
             caps_flash_on = !caps_flash_on;
         }
         uint8_t red = caps_flash_on ? 255 : 0; //swap between Red and Off
-        for (uint16_t a = 30; a < 88; a++) {
+        for (uint16_t a = 30; a < 87; a++) {
             RGB_MATRIX_INDICATOR_SET_COLOR(a, red, 0, 0);
             if (a == 30) a = 66; // Jump from Capslock to Side LEDs
         }
