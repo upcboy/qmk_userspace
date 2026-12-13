@@ -284,3 +284,12 @@ bool oled_task_user(void) {
     }
    return false;
 }
+
+bool rgb_matrix_indicators_user(){
+  //SET underglow to White LED 0-5,35-41
+    for (uint16_t a = 0; a < 41; a++) {
+        rgb_matrix_set_color(a, 255, 255, 255);
+        if (a == 5) a = 34; // Jump to second half
+    }
+    return false;
+}
