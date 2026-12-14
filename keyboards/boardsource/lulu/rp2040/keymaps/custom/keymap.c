@@ -1,6 +1,6 @@
 // Copyright 2022 Cole Smith <cole@boadsource.xyz>
 // SPDX-License-Identifier: GPL-2.0-or-later
-
+#include "lib/lib8tion/lib8tion.h"
 #include QMK_KEYBOARD_H
 
 enum layers {
@@ -286,9 +286,11 @@ bool oled_task_user(void) {
 }
 
 bool rgb_matrix_indicators_user(){
-  //SET underglow to White LED 0-5,35-41
+    //Underglow to breath LED 0-5,35-41
+    uint8_t phase = (uint8_t)(g_rgb_timer >> 5); //Change the 5 higher for slower Breathing
+    uint8_t RBG_val = 25 + scale8(sin8(phase), 225); //LEDs breath 25-250
     for (uint16_t a = 0; a < 41; a++) {
-        rgb_matrix_set_color(a, 255, 255, 255);
+        rgb_matrix_set_color(a, RBG_val, RBG_val, RBG_val);
         if (a == 5) a = 34; // Jump to second half
     }
     return false;
