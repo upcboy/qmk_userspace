@@ -287,8 +287,8 @@ bool oled_task_user(void) {
 
 bool rgb_matrix_indicators_user(){
     //Underglow to breath LED 0-5,35-41
-    uint8_t phase = (uint8_t)(g_rgb_timer >> 5); //Change the 5 higher for slower Breathing
-    uint8_t RBG_val = 25 + scale8(sin8(phase), 225); //LEDs breath 25-250
+    uint8_t phase = (uint8_t)(g_rgb_timer >> 6); //Change the 5 higher for slower Breathing
+    uint8_t RBG_val = 10 + scale8(sin8(phase), 240); //LEDs breath 25-250
     for (uint16_t a = 0; a < 41; a++) {
         rgb_matrix_set_color(a, RBG_val, RBG_val, RBG_val);
         if (a == 5) a = 34; // Jump to second half
